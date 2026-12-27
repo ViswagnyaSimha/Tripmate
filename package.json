@@ -1,0 +1,14 @@
+{
+  "name": "tripmate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node --env-file-if-exists=.env server.js" },
+  "engines": { "node": ">=22.9" },
+  "dependencies": {
+    "express": "5.1.0",
+    "express-rate-limit": "7.5.0",
+    "firebase-admin": "13.4.0"
+  }
+}

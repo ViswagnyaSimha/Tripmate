@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripMate AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a class="logo" href="#explore">TripMate AI</a>
+  <nav>
+    <a href="#explore">Explore</a><a href="#plan">Plan</a><a href="#budget">Budget</a>
+    <a href="#map">Map</a><a href="#trips">My Trips</a><a href="#profile">Profile</a>
+    <a href="#login" id="loginLink">Log in</a>
+  </nav>
+</header>
+<p id="msg" role="status"></p>
+<main>
+  <section id="explore">
+    <div class="hero"><h1>Where in India next?</h1><p>Pick a place, set your budget in rupees and get a day-by-day plan.</p></div>
+    <input id="search" type="search" placeholder="Search places or themes, such as beach" aria-label="Search destinations">
+    <div id="places" class="grid"></div>
+  </section>
+
+  <section id="plan" hidden>
+    <h2>Plan a trip with AI</h2>
+    <form id="planForm" class="card fields">
+      <label>Destination<input name="destination" required maxlength="80"></label>
+      <label>Travelling from<input name="from" maxlength="80"></label>
+      <label>Days<input name="days" type="number" min="1" max="14" value="3" required></label>
+      <label>Travellers<input name="travellers" type="number" min="1" max="20" value="2" required></label>
+      <label>Total budget (₹)<input name="budget" type="number" min="1000" max="10000000" value="30000" required></label>
+      <label>Style<select name="style"><option>Budget</option><option selected>Comfort</option><option>Luxury</option></select></label>
+      <label>Interests<input name="interests" maxlength="80" placeholder="food, forts, nature"></label>
+      <button>Create plan</button>
+    </form>
+    <div id="result"></div>
+  </section>
+
+  <section id="budget" hidden>
+    <h2>Budget calculator</h2>
+    <form id="budgetForm" class="card fields">
+      <label>Days<input name="days" type="number" min="1" value="3"></label>
+      <label>Travellers<input name="travellers" type="number" min="1" value="2"></label>
+      <label>Travel fare per person (₹)<input name="fare" type="number" min="0" value="5000"></label>
+      <label>Room per night (₹)<input name="room" type="number" min="0" value="2500"></label>
+      <label>Rooms<input name="rooms" type="number" min="1" value="1"></label>
+      <label>Food per person per day (₹)<input name="food" type="number" min="0" value="800"></label>
+      <label>Activities and local travel, total (₹)<input name="extra" type="number" min="0" value="3000"></label>
+      <button>Save budget</button>
+    </form>
+    <p id="total" class="total" aria-live="polite"></p>
+  </section>
+
+  <section id="map" hidden>
+    <h2>Map</h2>
+    <form id="mapForm" class="row"><input name="q" placeholder="Search any place" required aria-label="Place"><button>Find place</button></form>
+    <div id="mapBox"></div>
+  </section>
+
+  <section id="trips" hidden><h2>My Trips</h2><div id="tripList"></div></section>
+
+  <section id="profile" hidden>
+    <h2>Profile</h2>
+    <form id="profileForm" class="card fields">
+      <label>Name<input name="name" required maxlength="60"></label>
+      <label>Home city<input name="homeCity" maxlength="60"></label>
+      <p id="email"></p>
+      <button>Save profile</button>
+      <button type="button" id="logout" class="alt">Log out</button>
+    </form>
+  </section>
+
+  <section id="login" hidden>
+    <h2>Log in or register</h2>
+    <form id="authForm" class="card fields">
+      <label>Name (new accounts only)<input name="name" maxlength="60" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password (6+ characters)<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <button value="login">Log in</button>
+      <button value="register" class="alt">Create account</button>
+      <button type="button" id="reset" class="alt">Reset password</button>
+    </form>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
